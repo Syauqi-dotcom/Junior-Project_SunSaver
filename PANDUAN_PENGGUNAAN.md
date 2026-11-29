@@ -19,6 +19,14 @@ Persyaratan: Windows 10/11 64-bit.
 3. Di aplikasi: **Pengaturan** → isi URL + key → *Uji koneksi* → *Simpan* → **Masuk / Daftar**.
    (Jangan pakai *secret/service_role key*; aplikasi menolaknya.)
 
+**Akun demo** (sudah terdaftar di project Supabase SunSaver):
+
+| Email | Kata sandi |
+|---|---|
+| `user1@gmail.com` | `12345678` |
+
+Di aplikasi: **Masuk** → tab **Masuk** → isi email dan kata sandi di atas.
+
 **B. PostgreSQL langsung**
 1. Buat database, jalankan `database\stub_auth_lokal.sql` lalu `database\20261022000000_skema_awal.sql`.
 2. Atur env `SUNSAVER_PG_CONNECTION`, mis. `Host=localhost;Port=5432;Database=sunsaver;Username=postgres;Password=...`
