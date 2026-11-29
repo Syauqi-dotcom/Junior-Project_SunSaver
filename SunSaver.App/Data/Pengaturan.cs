@@ -19,7 +19,7 @@ public record PengaturanSupabase(string Url, string AnonKey)
 /// <summary>
 /// Membaca/menyimpan pengaturan. Prioritas (tinggi → rendah):
 /// env SUNSAVER_SUPABASE_URL/SUNSAVER_SUPABASE_KEY → data/pengaturan.json (isian dialog Pengaturan)
-/// → appsettings.json di samping .exe (bawaan saat distribusi).
+/// → berkas .env (untuk pengembangan) → appsettings.json di samping .exe (bawaan saat distribusi).
 /// </summary>
 public static class PenyimpanPengaturan
 {
@@ -27,7 +27,7 @@ public static class PenyimpanPengaturan
 
     public static PengaturanSupabase Muat()
     {
-        var p = DariAppSettings() ?? PengaturanSupabase.Kosong;
+        var p = DariBerkasEnv() ?? DariAppSettings() ?? PengaturanSupabase.Kosong;
 
         if (File.Exists(BerkasPengguna))
         {
@@ -53,6 +53,34 @@ public static class PenyimpanPengaturan
 
     public static void Simpan(PengaturanSupabase p)
         => FolderData.TulisAtomik(BerkasPengguna, JsonSerializer.Serialize(p.Normalisasi(), Json.Berkas));
+
+    /// <summary>
+    /// Cari .env mulai dari folder .exe ke atas (saat <c>dotnet run</c>, .exe berada di bin/ di bawah akar repo).
+    /// Hanya dipakai bila URL dan kunci sama-sama terisi.
+    /// </summary>
+    private static PengaturanSupabase? DariBerkasEnv()
+    {
+        for (var folder = new DirectoryInfo(AppContext.BaseDirectory); folder is not null; folder = folder.Parent)
+        {
+            var path = Path.Combine(folder.FullName, ".env");
+            if (!File.Exists(path)) continue;
+
+            string url = "", key = "";
+            foreach (var baris in File.ReadLines(path))
+            {
+                var bagian = baris.Split('=', 2);
+                if (bagian.Length != 2) continue;
+                var nilai = bagian[1].Trim().Trim('"', '\'');
+                switch (bagian[0].Trim())
+                {
+                    case "SUNSAVER_SUPABASE_URL": url = nilai; break;
+                    case "SUNSAVER_SUPABASE_KEY": key = nilai; break;
+                }
+            }
+            return url.Length > 0 && key.Length > 0 ? new PengaturanSupabase(url, key) : null;
+        }
+        return null;
+    }
 
     private static PengaturanSupabase? DariAppSettings()
     {

@@ -1,3 +1,5 @@
 <Solution>
+  <Project Path="SunSaver.Api/SunSaver.Api.csproj" />
   <Project Path="SunSaver.App/SunSaver.App.csproj" />
+  <Project Path="SunSaver.Tests/SunSaver.Tests.csproj" />
 </Solution>
