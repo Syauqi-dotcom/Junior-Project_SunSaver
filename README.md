@@ -60,6 +60,33 @@ Isi `SUNSAVER_PG_CONNECTION` (atau `Postgres:ConnectionString` di `appsettings.j
 `supabase/migrations/*.sql` (untuk PostgreSQL biasa, jalankan `supabase/tests/stub_auth_lokal.sql` lebih dulu).
 Setelah masuk akun, "Instalasi Saya" & riwayat estimasi disimpan langsung ke database tersebut.
 
+### Menghubungkan ke Supabase kelompok
+
+Cara cepat lewat aplikasi: **Pengaturan** → isi dua nilai ini → *Uji koneksi* → *Simpan*.
+
+| Isian | Nilai |
+|---|---|
+| Project URL | `https://hhgwckrlgabivpkpkoef.supabase.co` |
+| Publishable key | `sb_publishable_YOcmcC9VvUmmjOyweVbeBQ_3s1MGu4W` |
+
+Atau lewat berkas `.env`: jalankan di PowerShell dari akar repo (menimpa `.env` yang sudah ada).
+
+```powershell
+@"
+SUNSAVER_SUPABASE_URL=https://hhgwckrlgabivpkpkoef.supabase.co
+SUNSAVER_SUPABASE_KEY=sb_publishable_YOcmcC9VvUmmjOyweVbeBQ_3s1MGu4W
+"@ | Set-Content -Path .env -Encoding ascii
+
+dotnet run --project SunSaver.App
+```
+
+Muncul galat **405**? URL yang tersimpan adalah URL dashboard (`https://supabase.com/dashboard/project/...`), bukan
+Project URL di atas. Perbaiki di **Pengaturan**, atau tutup aplikasi lalu hapus pengaturan yang tersimpan agar `.env` terbaca:
+
+```powershell
+Remove-Item SunSaver.App\bin\Debug\net10.0-windows\data\pengaturan.json
+```
+
 ### Deploy backend ke Supabase
 
 1. Buat project di [supabase.com](https://supabase.com).
